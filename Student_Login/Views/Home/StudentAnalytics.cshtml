@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Analytics";
+    var branchLabels = ViewBag.BranchNames as string[];
+    var branchCounts = ViewBag.BranchCounts as int[];
+}
+
+<h2>Branch-wise Student Distribution</h2>
+<canvas id="branchChart" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var ctx = document.getElementById('branchChart').getContext('2d');
+    var chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Json.Serialize(branchLabels)),
+            datasets: [{
+                label: 'No. of Students',
+                data: @Html.Raw(Json.Serialize(branchCounts)),
+                backgroundColor: 'rgba(54, 162, 235, 0.6)'
+            }]
+        }
+    });
+</script>

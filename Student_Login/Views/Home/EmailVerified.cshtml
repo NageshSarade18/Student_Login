@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Email Verified";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Optional: remove if not using a layout
+}
+
+<style>
+    .verification-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+        background: linear-gradient(to right, #dff9fb, #c7ecee);
+        border-radius: 10px;
+        padding: 40px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+    }
+
+        .verification-container h2 {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .verification-container p {
+            font-size: 18px;
+        }
+
+        .verification-container .btn {
+            margin-top: 20px;
+            padding: 8px 25px;
+            font-weight: 500;
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="verification-container text-center">
+        <h2>✅ Email Verified Successfully!</h2>
+        <p class="mt-3">Thank you for verifying your email address. Your account is now active.</p>
+        <a href="/Home/Login" class="btn btn-success">Go to Login</a>
+    </div>
+</div>
